@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A self-paced HTML course with step-by-step lessons, Visual Studio Code practice instructions, and a complete HTML reference.">
+  <title>HTML Academy — Learn HTML in VS Code</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020; --panel: #121a2e; --panel2: #18233b;
+      --text: #e9efff; --muted: #aab7d2; --accent: #72a7ff;
+      --green: #80e0b0; --border: #293653; --code: #080d18;
+      --yellow: #ffd479;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 system-ui, sans-serif; }
+    a { color: var(--accent); }
+    a:hover { color: white; }
+    header { padding: 64px 22px 48px; text-align: center; background: radial-gradient(ellipse at top, #243d70, transparent 70%); }
+    header h1 { margin: 0; font-size: clamp(2.4rem, 7vw, 4.8rem); line-height: 1.1; }
+    header p { max-width: 760px; margin: 18px auto; color: var(--muted); font-size: 1.12rem; }
+    .tag { display: inline-block; padding: 5px 12px; border: 1px solid #45618f; border-radius: 999px; color: var(--green); font-size: .82rem; }
+    .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 26px; max-width: 1400px; margin: auto; padding: 24px; }
+    nav { align-self: start; position: sticky; top: 18px; max-height: calc(100vh - 36px); overflow: auto; padding: 18px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; }
+    nav strong { display: block; margin-bottom: 10px; }
+    nav a { display: block; padding: 5px 8px; border-radius: 7px; color: var(--muted); text-decoration: none; font-size: .92rem; }
+    nav a:hover { background: var(--panel2); color: white; }
+
+    nav a[aria-current="location"] {
+      background: #243653;
+      color: #ffffff;
+      border-left: 3px solid var(--green);
+      padding-left: 5px;
+      font-weight: 700;
+    }
+    nav a[aria-current="location"]::after {
+      content: "YOU ARE HERE";
+      display: block;
+      margin-top: 2px;
+      color: var(--green);
+      font-size: .62rem;
+      letter-spacing: .08em;
+      font-weight: 800;
+    }
+    .nav-location {
+      margin: 12px 0 14px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel2);
+    }
+    .nav-location-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+      color: var(--green);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+    }
+    .nav-location-dot {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(128,224,176,.14);
+    }
+    .nav-location strong {
+      display: block;
+      margin: 0 0 9px;
+      color: var(--text);
+      font-size: .9rem;
+      line-height: 1.35;
+    }
+    .nav-location-progress {
+      height: 5px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: var(--code);
+    }
+    #navLocationProgressFill {
+      width: 5.6%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--green);
+      transition: width .2s ease;
+    }
+    .nav-location small {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: .72rem;
+    }
+
+    main { min-width: 0; }
+    section, .lesson { margin-bottom: 24px; padding: 26px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; }
+    h2 { margin-top: 0; font-size: 1.8rem; }
+    h3 { margin-top: 26px; color: var(--green); }
+    p, li { color: #d4def2; }
+    .muted { color: var(--muted); }
+    .callout { padding: 14px 16px; border-left: 4px solid var(--yellow); background: #29243a; border-radius: 8px; }
+    .good { border-left-color: var(--green); background: #142c2a; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    code { color: #a9d0ff; }
+    pre { overflow-x: auto; padding: 18px; background: var(--code); border: 1px solid var(--border); border-radius: 12px; color: #dce8ff; line-height: 1.55; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+    input, button { font: inherit; }
+    input[type="search"] { flex: 1; min-width: 210px; padding: 12px 14px; color: var(--text); background: var(--code); border: 1px solid var(--border); border-radius: 10px; }
+    button { padding: 10px 14px; color: #081326; background: var(--accent); border: 0; border-radius: 9px; font-weight: 700; cursor: pointer; }
+    button:hover { filter: brightness(1.12); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .item { padding: 14px; background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; }
+    .item h4 { margin: 0 0 5px; color: var(--green); font-family: ui-monospace, monospace; }
+    .item p { margin: 0; font-size: .94rem; }
+    .pill { display: inline-block; margin: 3px; padding: 3px 8px; border-radius: 6px; background: #243653; color: #c8ddff; font: .86rem ui-monospace, monospace; }
+    table { width: 100%; border-collapse: collapse; display: block; overflow-x: auto; }
+    th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--panel2); color: var(--green); }
+    label { display: block; margin: 7px 0; color: #d4def2; }
+    .result { min-height: 28px; color: var(--green); font-weight: 700; }
+    footer { padding: 30px; color: var(--muted); }
+    .site-footer { margin-top: 36px; border-top: 1px solid var(--border); background: #080d18; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; }
+    .site-footer h2 { margin: 0 0 6px; color: var(--text); font-size: 1.35rem; }
+    .footer-intro { margin: 0 0 18px; color: var(--muted); }
+    .source-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 24px; }
+    .source-list li { padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--panel); }
+    .source-list strong { display: block; margin-bottom: 3px; color: var(--text); }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); font-size: .9rem; }
+
+    .course-intro { border: 1px solid #45618f; background: linear-gradient(135deg, #172746, #142c2a); }
+    .lesson-card { margin: 18px 0; padding: 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel2); }
+    .lesson-meta { color: var(--yellow); font-size: .9rem; font-weight: 700; }
+    .do-this { padding: 12px 15px; margin: 12px 0; border-left: 4px solid var(--green); background: #142c2a; border-radius: 8px; }
+    .checkpoint { padding: 12px 15px; margin: 12px 0; border-left: 4px solid var(--yellow); background: #29243a; border-radius: 8px; }
+    .lesson-card pre { margin: 12px 0; }
+    .lesson-card ol, .lesson-card ul { padding-left: 24px; }
+    .course-check { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; }
+    .course-check input { margin-top: 7px; transform: scale(1.15); }
+
+
+    .self-study-start { border:1px solid #45618f; background:#102b35; padding:18px; border-radius:12px; margin:16px 0 22px; }
+    .lesson-learn { border-left:4px solid var(--accent); background:#122541; padding:14px 16px; margin:14px 0; border-radius:8px; }
+    .lesson-learn h4 { margin:0 0 6px; color:var(--green); }
+    .self-check { margin:14px 0; padding:12px 15px; border:1px solid var(--border); border-radius:9px; background:#101a2d; }
+    .self-check summary { color:var(--yellow); font-weight:700; cursor:pointer; }
+    .course-progress-note { color:var(--muted); font-size:.94rem; }
+
+
+    .student-lesson-card { margin:18px 0; padding:20px; border:1px solid var(--border); border-radius:14px; background:var(--panel2); }
+    .student-tip { padding:13px 15px; margin:16px 0; border-radius:9px; background:#142c2a; border-left:4px solid var(--green); color:var(--text); }
+    .view-panel[hidden] { display:none !important; }
+    .checkpoint { padding:12px 15px; margin:12px 0; border-left:4px solid var(--yellow); background:#29243a; border-radius:8px; }
+    .learning-code { font-size:.95rem; }
+
+
+    .vscode-setup { margin:18px 0 22px; padding:18px; border:1px solid #45618f; border-radius:14px; background:#101c31; }
+    .vscode-setup h3 { margin-top:0; }
+    .vscode-figure { margin:16px 0; overflow:hidden; border:1px solid #394b68; border-radius:12px; background:#1e1e1e; }
+    .vscode-figure img { display:block; width:100%; height:auto; }
+    .vscode-figure figcaption { padding:9px 12px; color:var(--muted); font-size:.88rem; background:#101a2d; }
+    .vscode-parts { margin:14px 0 18px; padding:14px 16px; border:1px solid var(--border); border-radius:10px; background:#0d1729; }
+    .vscode-parts h4 { margin:0 0 8px; color:var(--green); }
+    .vscode-parts ul { margin:8px 0; padding-left:22px; }
+    .vscode-parts p { margin-bottom:0; }
+    .vscode-steps { padding-left:22px; }
+    .practice-in-vscode { margin:18px 0; padding:15px 17px; border-left:4px solid var(--green); border-radius:9px; background:#142c2a; }
+    .practice-in-vscode h4 { margin:0 0 8px; color:var(--green); }
+
+    .vscode-practice-box {
+      margin-top: 22px;
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      border-radius: 10px;
+      background: var(--panel2);
+    }
+    .vscode-practice-box strong { display: block; margin-bottom: 4px; color: var(--green); }
+    .vscode-practice-box p { margin: 0; font-size: .94rem; }
+    .hidden { display: none !important; }
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      nav { position: static; max-height: none; }
+      nav .navlinks { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+      section, .lesson { padding: 19px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <span class="tag">START HERE · BEGINNER TO ADVANCED</span>
+  <h1>HTML Academy</h1>
+  <p>Learn HTML one step at a time. Study each lesson, then practice in Visual Studio Code as you build a complete webpage.</p>
+</header>
+
+<div class="layout">
+  <nav aria-label="Lesson navigation">
+    <strong>📚 Lessons</strong>
+    <div class="nav-location" role="status" aria-live="polite" aria-atomic="true">
+      <div class="nav-location-eyebrow"><span class="nav-location-dot" aria-hidden="true"></span> YOU ARE HERE</div>
+      <strong id="navLocationTitle">1. What is HTML?</strong>
+      <div class="nav-location-progress" aria-hidden="true"><div id="navLocationProgressFill"></div></div>
+      <small id="navLocationCount">Guide section 1 of 18</small>
+    </div>
+    <div class="navlinks">
+      <a href="#start">1. What is HTML?</a>
+      <a href="#structure">2. Page structure</a>
+      <a href="#text">3. Text elements</a>
+      <a href="#links">4. Links & images</a>
+      <a href="#lists">5. Lists</a>
+      <a href="#semantic">6. Semantic HTML</a>
+      <a href="#tables">7. Tables</a>
+      <a href="#forms">8. Forms & inputs</a>
+      <a href="#media">9. Audio & video</a>
+      <a href="#embedded">10. Embedded content</a>
+      <a href="#interactive">11. Interactive elements</a>
+      <a href="#metadata">12. Head & metadata</a>
+      <a href="#attributes">13. Attributes</a>
+      <a href="#entities">14. Character entities</a>
+      <a href="#apis">15. Browser APIs</a>
+      <a href="#obsolete">16. Obsolete elements</a>
+      <a href="#example">17. Full page example</a>
+      <a href="#course">Start: HTML learning course</a>
+    </div>
+  </nav>
+
+  <main>
+
+
+
+    <section id="start">
+      <h2>1. What is HTML?</h2>
+      <p><strong>HTML</strong> means <em>HyperText Markup Language</em>. It describes the structure and meaning of content on a web page. HTML is not a programming language: it is a markup language.</p>
+      <div class="callout good"><strong>Think of a web page like a human body:</strong> HTML is the skeleton that gives the page its structure, CSS is the skin and muscles that control how it looks, and JavaScript is the brain and nervous system that make it respond and do things.</div>
+      <h3>An HTML element</h3>
+      <pre><code>&lt;p&gt;Hello, world!&lt;/p&gt;</code></pre>
+      <ul>
+        <li><code>&lt;p&gt;</code> is the opening tag.</li>
+        <li><code>Hello, world!</code> is the content.</li>
+        <li><code>&lt;/p&gt;</code> is the closing tag.</li>
+        <li>The opening tag, content, and closing tag together form an element.</li>
+      </ul>
+      <p>Tags are written inside angle brackets. Most elements have opening and closing tags. Some are void elements and do not have closing tags, such as <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, and <code>&lt;input&gt;</code>.</p>
+    
+      <aside class="vscode-practice-box">
+        <strong>Try this in VS Code</strong>
+        <p>Create a new <code>index.html</code> file and add one heading and one paragraph inside the page body.</p>
+      </aside>
+</section>
+
+    <section id="structure">
+      <h2>2. Basic page structure</h2>
+      <p>Every normal HTML document starts with a doctype and an <code>html</code> element. The <code>head</code> contains page information; the <code>body</code> contains what visitors see.</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;My First Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Welcome!&lt;/h1&gt;
+  &lt;p&gt;This is my first web page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p><code>&lt;!DOCTYPE html&gt;</code> tells browsers to use modern standards mode. <code>lang</code> identifies the document language. The viewport setting helps the page fit mobile screens.</p>
+    
+      <aside class="vscode-practice-box">
+        <strong>Try this in VS Code</strong>
+        <p>Build the basic document skeleton with <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, and <code>&lt;body&gt;</code>. Add a page title in the head.</p>
+      </aside>
+</section>
+
+    <section id="text">
+      <h2>3. Text and heading elements</h2>
+      <div class="grid">
+        <article class="item"><h4>&lt;h1&gt;–&lt;h6&gt;</h4><p>Six levels of headings. Use them in a logical outline, not just to change font size.</p></article>
+        <article class="item"><h4>&lt;p&gt;</h4><p>A paragraph of text.</p></article>
+        <article class="item"><h4>&lt;br&gt;</h4><p>A line break inside text. Do not use it to create page spacing.</p></article>
+        <article class="item"><h4>&lt;hr&gt;</h4><p>A thematic break between sections.</p></article>
+        <article class="item"><h4>&lt;strong&gt;</h4><p>Content with strong importance.</p></article>
+        <article class="item"><h4>&lt;em&gt;</h4><p>Stressed emphasis.</p></article>
+        <article class="item"><h4>&lt;b&gt; / &lt;i&gt;</h4><p>Attention or alternate voice without adding importance or emphasis.</p></article>
+        <article class="item"><h4>&lt;u&gt;</h4><p>A non-textual annotation, such as a marked spelling issue.</p></article>
+        <article class="item"><h4>&lt;s&gt;</h4><p>Content that is no longer accurate or relevant.</p></article>
+        <article class="item"><h4>&lt;small&gt;</h4><p>Side comments and fine print.</p></article>
+        <article class="item"><h4>&lt;mark&gt;</h4><p>Text highlighted as relevant.</p></article>
+        <article class="item"><h4>&lt;del&gt; / &lt;ins&gt;</h4><p>Deleted and inserted edits.</p></article>
+        <article class="item"><h4>&lt;sub&gt; / &lt;sup&gt;</h4><p>Subscript and superscript, e.g. H&lt;sub&gt;2&lt;/sub&gt;O and x&lt;sup&gt;2&lt;/sup&gt;.</p></article>
+        <article class="item"><h4>&lt;code&gt;</h4><p>A short fragment of computer code.</p></article>
+        <article class="item"><h4>&lt;pre&gt;</h4><p>Preformatted text; whitespace is preserved.</p></article>
+        <article class="item"><h4>&lt;kbd&gt; / &lt;samp&gt;</h4><p>Keyboard input and sample program output.</p></article>
+        <article class="item"><h4>&lt;var&gt;</h4><p>A variable in a mathematical or programming expression.</p></article>
+        <article class="item"><h4>&lt;blockquote&gt; / &lt;q&gt;</h4><p>Long and short quotations.</p></article>
+        <article class="item"><h4>&lt;abbr&gt;</h4><p>An abbreviation; use <code>title</code> to provide its expansion.</p></article>
+        <article class="item"><h4>&lt;cite&gt;</h4><p>The title of a creative work.</p></article>
+        <article class="item"><h4>&lt;dfn&gt;</h4><p>The defining instance of a term.</p></article>
+        <article class="item"><h4>&lt;time&gt;</h4><p>A date or time, optionally with a machine-readable <code>datetime</code>.</p></article>
+        <article class="item"><h4>&lt;address&gt;</h4><p>Contact information for the relevant page or article.</p></article>
+        <article class="item"><h4>&lt;wbr&gt;</h4><p>A possible line-break opportunity.</p></article>
+        <article class="item"><h4>&lt;bdi&gt; / &lt;bdo&gt;</h4><p>Isolate or override text direction.</p></article>
+        <article class="item"><h4>&lt;span&gt;</h4><p>Generic inline container with no built-in meaning.</p></article>
+      </div>
+      <h3>Example</h3>
+      <pre><code>&lt;h1&gt;My Website&lt;/h1&gt;
+&lt;h2&gt;About Me&lt;/h2&gt;
+&lt;p&gt;I am learning &lt;strong&gt;HTML&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Water is H&lt;sub&gt;2&lt;/sub&gt;O.&lt;/p&gt;
+&lt;p&gt;My favorite number is 10&lt;sup&gt;2&lt;/sup&gt;.&lt;/p&gt;</code></pre>
+    
+      <aside class="vscode-practice-box">
+        <strong>Try this in VS Code</strong>
+        <p>Add a main heading, a smaller section heading, two paragraphs, and one example using <code>&lt;strong&gt;</code> or <code>&lt;em&gt;</code>.</p>
+      </aside>
+</section>
+
+    <section id="links">
+      <h2>4. Links and images</h2>
+      <h3>Links: <code>&lt;a&gt;</code></h3>
+      <pre><code>&lt;a href="https://example.com"&gt;Visit Example&lt;/a&gt;
+&lt;a href="about.html"&gt;About this site&lt;/a&gt;
+&lt;a href="#forms"&gt;Jump to the forms lesson&lt;/a&gt;
+&lt;a href="mailto:hello@example.com"&gt;Send an email&lt;/a&gt;
+&lt;a href="tel:+15551234567"&gt;Call us&lt;/a&gt;</code></pre>
+<p>The <code>href</code> attribute tells the link where to go. For a new tab, use <code>target="_blank"</code> and usually <code>rel="noopener"</code>.</p>
+      <h3>Images: <code>&lt;img&gt;</code></h3>
+      <pre><code>&lt;img src="cat.jpg" alt="A gray cat sitting on a chair" width="400"&gt;</code></pre>
+      <p><code>src</code> is the image location. <code>alt</code> provides a text alternative. Use meaningful alt text for informative images and empty alt text (<code>alt=""</code>) for purely decorative images.</p>
+      <h3>Responsive and grouped images</h3>
+      <pre><code>&lt;picture&gt;
+  &lt;source media="(min-width: 800px)" srcset="wide.jpg"&gt;
+  &lt;source type="image/webp" srcset="photo.webp"&gt;
+  &lt;img src="photo.jpg" alt="Mountain landscape"&gt;
+&lt;/picture&gt;
+
+&lt;figure&gt;
+  &lt;img src="moon.jpg" alt="The full moon"&gt;
+  &lt;figcaption&gt;The moon on a clear night.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+      <p>Related elements: <code>&lt;map&gt;</code> and <code>&lt;area&gt;</code> create clickable image-map regions. <code>&lt;source&gt;</code> supplies alternate media sources.</p>
+    
+      <aside class="vscode-practice-box">
+        <strong>Try this in VS Code</strong>
+        <p>Add a link with <code>&lt;a href="..."&gt;</code> and an image with a useful <code>alt</code> description.</p>
+      </aside>
+</section>
+
+    <section id="lists">
+      <h2>5. Lists</h2>
+      <div class="grid">
+        <article class="item"><h4>&lt;ul&gt;</h4><p>Unordered (bulleted) list.</p></article>
+        <article class="item"><h4>&lt;ol&gt;</h4><p>Ordered (numbered) list. Useful attributes include <code>start</code>, <code>reversed</code>, and <code>type</code>.</p></article>
+        <article class="item"><h4>&lt;li&gt;</h4><p>A list item inside <code>ul</code> or <code>ol</code>.</p></article>
+        <article class="item"><h4>&lt;dl&gt;</h4><p>Description list for terms and descriptions.</p></article>
+        <article class="item"><h4>&lt;dt&gt; / &lt;dd&gt;</h4><p>A term and its description inside a description list.</p></article>
+      </div>
+      <pre><code>&lt;ul&gt;
+  &lt;li&gt;Apples&lt;/li&gt;
+  &lt;li&gt;Bananas&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol start="3"&gt;
+  &lt;li&gt;Third step&lt;/li&gt;
+  &lt;li&gt;Fourth step&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;The structure of a web page.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+    
+      <aside class="vscode-practice-box">
+        <strong>Try this in VS Code</strong>
+        <p>Make one bulleted list of three favorites and one numbered list of three steps.</p>
+      </aside>
+</section>
+
+    <section id="semantic">
+      <h2>6. Semantic layout elements</h2>
+      <p>Semantic elements tell browsers and assistive technologies what a part of the page represents. Prefer them when they fit the content.</p>
+      <div class="grid">
+        <article class="item"><h4>&lt;header&gt;</h4><p>Introductory content for a page or section.</p></article>
+        <article class="item"><h4>&lt;nav&gt;</h4><p>A major group of navigation links.</p></article>
+        <article class="item"><h4>&lt;main&gt;</h4><p>The page's main, unique content. Usually one visible main per page.</p></article>
+        <article class="item"><h4>&lt;section&gt;</h4><p>A thematic section, usually with a heading.</p></article>
+        <article class="item"><h4>&lt;article&gt;</h4><p>Self-contained content that could stand on its own.</p></article>
+        <article class="item"><h4>&lt;aside&gt;</h4><p>Related or complementary content.</p></article>
+        <article class="item"><h4>&lt;footer&gt;</h4><p>Footer for a page or section.</p></article>
+        <article class="item"><h4>&lt;div&gt;</h4><p>Generic block container when no semantic element fits.</p></article>
+      </div>
+      <pre><code>&lt;body&gt;
+  &lt;header&gt;&lt;h1&gt;News Site&lt;/h1&gt;&lt;/header&gt;
+  &lt;nav&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/nav&gt;
+  &lt;main&gt;
+    &lt;article&gt;
+      &lt;h2&gt;A News Story&lt;/h2&gt;
+      &lt;p&gt;The story begins here.&lt;/p&gt;
+    &lt;/article&gt;
+    &lt;aside&gt;Related stories&lt;/aside&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;Copyright information&lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+    
+      <aside class="vscode-practice-box">
+        <strong>Try this in VS Code</strong>
+        <p>Organize a page with <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, a <code>&lt;section&gt;</code>, and <code>&lt;footer&gt;</code>.</p>
+      </aside>
+</section>
+
+    <section id="tables">
+      <h2>7. Tables</h2>
+      <p>Use tables for tabular data, not for arranging the whole page.</p>
+      <div class="grid">
+        <article class="item"><h4>&lt;table&gt;</h4><p>The table itself.</p></article>
+        <article class="item"><h4>&lt;caption&gt;</h4><p>A table title or explanation.</p></article>
+        <article class="item"><h4>&lt;thead&gt; / &lt;tbody&gt; / &lt;tfoot&gt;</h4><p>Header, body, and footer row groups.</p></article>
+        <article class="item"><h4>&lt;tr&gt;</h4><p>A table row.</p></article>
+        <article class="item"><h4>&lt;th&gt;</h4><p>A header cell. Use <code>scope</code> where appropriate.</p></article>
+        <article class="item"><h4>&lt;td&gt;</h4><p>A data cell.</p></article>
+        <article class="item"><h4>&lt;colgroup&gt; / &lt;col&gt;</h4><p>Groups and describes table columns.</p></article>
+      </div>
+      <pre><code>&lt;table&gt;
+  &lt;caption&gt;Game scores&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope="col"&gt;Player&lt;/th&gt;&lt;th scope="col"&gt;Score&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope="row"&gt;Alex&lt;/th&gt;&lt;td&gt;100&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;th scope="row"&gt;Sam&lt;/th&gt;&lt;td&gt;85&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+      <p>Cells can span rows or columns with <code>rowspan</code> and <code>colspan</code>.</p>
+    
+      <aside class="vscode-practice-box">
+        <strong>Try this in VS Code</strong>
+        <p>Create a small table with a caption, column headings, and at least two rows of information.</p>
+      </aside>
+</section>
+
+    <section id="forms">
+      <h2>8. Forms and input controls</h2>
+      <p>Forms collect information. A form needs a real destination or JavaScript handler to process submissions. This example demonstrates controls; it does not send data to a server.</p>
+      <div class="grid">
+        <article class="item"><h4>&lt;form&gt;</h4><p>Wraps form controls. Common attributes: <code>action</code>, <code>method</code>, <code>autocomplete</code>, <code>enctype</code>, <code>novalidate</code>.</p></article>
+        <article class="item"><h4>&lt;label&gt;</h4><p>Provides an accessible name for a control. Connect it using <code>for</code> and the control's <code>id</code>.</p></article>
+        <article class="item"><h4>&lt;input&gt;</h4><p>Many control types, listed below.</p></article>
+        <article class="item"><h4>&lt;textarea&gt;</h4><p>Multi-line text input.</p></article>
+        <article class="item"><h4>&lt;button&gt;</h4><p>A clickable button. Types include <code>button</code>, <code>submit</code>, and <code>reset</code>.</p></article>
+        <article class="item"><h4>&lt;select&gt; / &lt;option&gt;</h4><p>A dropdown and its choices.</p></article>
+        <article class="item"><h4>&lt;optgroup&gt;</h4><p>Groups related dropdown options.</p></article>
+        <article class="item"><h4>&lt;fieldset&gt; / &lt;legend&gt;</h4><p>Groups related controls and labels the group.</p></article>
+        <article class="item"><h4>&lt;datalist&gt;</h4><p>Suggested values for an input.</p></article>
+        <article class="item"><h4>&lt;output&gt;</h4><p>Displays a calculated result.</p></article>
+        <article class="item"><h4>&lt;progress&gt;</h4><p>Shows task progress.</p></article>
+        <article class="item"><h4>&lt;meter&gt;</h4><p>Shows a value within a known range.</p></article>
+      </div>
+      <h3>All standard input types</h3>
+      <p><span class="pill">text</span><span class="pill">password</span><span class="pill">email</span><span class="pill">number</span><span class="pill">tel</span><span class="pill">url</span><span class="pill">search</span><span class="pill">date</span><span class="pill">time</span><span class="pill">datetime-local</span><span class="pill">month</span><span class="pill">week</span><span class="pill">color</span><span class="pill">checkbox</span><span class="pill">radio</span><span class="pill">file</span><span class="pill">range</span><span class="pill">hidden</span><span class="pill">submit</span><span class="pill">reset</span><span class="pill">button</span><span class="pill">image</span></p>
+      <pre><code>&lt;form action="/signup" method="post"&gt;
+  &lt;label for="username"&gt;Username&lt;/label&gt;
+  &lt;input id="username" name="username" type="text" required&gt;
+
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" required&gt;
+
+  &lt;label for="level"&gt;Experience&lt;/label&gt;
+  &lt;select id="level" name="level"&gt;
+    &lt;option value="new"&gt;Beginner&lt;/option&gt;
+    &lt;option value="some"&gt;Some experience&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label&gt;&lt;input type="checkbox" name="updates"&gt; Send me updates&lt;/label&gt;
+  &lt;button type="submit"&gt;Sign up&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+      <h3>Useful form attributes</h3>
+      <p><code>name</code>, <code>value</code>, <code>placeholder</code>, <code>required</code>, <code>disabled</code>, <code>readonly</code>, <code>checked</code>, <code>selected</code>, <code>min</code>, <code>max</code>, <code>step</code>, <code>minlength</code>, <code>maxlength</code>, <code>pattern</code>, <code>multiple</code>, <code>accept</code>, <code>autocomplete</code>, <code>autofocus</code>, <code>form</code>, <code>list</code>.</p>
+    
+      <aside class="vscode-practice-box">
+        <strong>Try this in VS Code</strong>
+        <p>Create a form with a labeled name field, a labeled email field, and a submit button.</p>
+      </aside>
+</section>
+
+    <section id="media">
+      <h2>9. Audio and video</h2>
+      <pre><code>&lt;audio controls&gt;
+  &lt;source src="song.mp3" type="audio/mpeg"&gt;
+  Your browser does not support audio.
+&lt;/audio&gt;
+
+&lt;video controls width="640" poster="preview.jpg"&gt;
+  &lt;source src="movie.mp4" type="video/mp4"&gt;
+  &lt;track src="captions.vtt" kind="captions" srclang="en" label="English"&gt;
+  Your browser does not support video.
+&lt;/video&gt;</code></pre>
+      <p>Common media attributes: <code>controls</code>, <code>autoplay</code>, <code>muted</code>, <code>loop</code>, <code>preload</code>, <code>poster</code>, <code>width</code>, <code>height</code>, and <code>playsinline</code>. Autoplay may be blocked by browsers, especially when audio is enabled.</p>
+      <p><code>&lt;track&gt;</code> adds captions, subtitles, descriptions, or chapters using WebVTT files.</p>
+    
+      <aside class="vscode-practice-box">
+        <strong>Try this in VS Code</strong>
+        <p>Add an audio or video element with the <code>controls</code> attribute. Use a media file you have available in your project folder.</p>
+      </aside>
+</section>
+
+    <section id="embedded">
+      <h2>10. Embedded and graphics content</h2>
+      <div class="grid">
+        <article class="item"><h4>&lt;iframe&gt;</h4><p>Embeds another web page. Use a descriptive <code>title</code>; consider <code>sandbox</code> and <code>loading="lazy"</code>.</p></article>
+        <article class="item"><h4>&lt;embed&gt;</h4><p>Embeds external content, often a plugin-like resource.</p></article>
+        <article class="item"><h4>&lt;object&gt;</h4><p>Embeds an external resource with fallback content.</p></article>
+        <article class="item"><h4>&lt;param&gt;</h4><p>Legacy parameter element for object; obsolete in modern HTML.</p></article>
+        <article class="item"><h4>&lt;canvas&gt;</h4><p>JavaScript-drawn bitmap graphics.</p></article>
+        <article class="item"><h4>&lt;svg&gt;</h4><p>Scalable vector graphics markup.</p></article>
+        <article class="item"><h4>&lt;math&gt;</h4><p>MathML mathematical notation.</p></article>
+      </div>
+      <pre><code>&lt;iframe
+  src="https://example.com"
+  title="Example website"
+  width="600"
+  height="400"
+  loading="lazy"&gt;
+&lt;/iframe&gt;
+
+&lt;canvas id="drawing" width="300" height="150"&gt;
+  Your browser does not support canvas.
+&lt;/canvas&gt;</code></pre>
+      <p>Only embed content you trust. An iframe can have privacy and security implications.</p>
+    
+      <aside class="vscode-practice-box">
+        <strong>Try this in VS Code</strong>
+        <p>Try adding an <code>&lt;iframe&gt;</code> with a descriptive <code>title</code>, or add a <code>&lt;canvas&gt;</code> element with fallback text.</p>
+      </aside>
+</section>
+
+    <section id="interactive">
+      <h2>11. Interactive and disclosure elements</h2>
+      <div class="grid">
+        <article class="item"><h4>&lt;details&gt;</h4><p>A disclosure widget that can open and close.</p></article>
+        <article class="item"><h4>&lt;summary&gt;</h4><p>The visible heading for a <code>details</code> widget.</p></article>
+        <article class="item"><h4>&lt;dialog&gt;</h4><p>A dialog box or modal. JavaScript can call <code>show()</code> or <code>showModal()</code>.</p></article>
+        <article class="item"><h4>&lt;button&gt;</h4><p>Activates an action; use a real button instead of a clickable <code>div</code>.</p></article>
+        <article class="item"><h4>&lt;template&gt;</h4><p>HTML fragment not rendered until copied or activated by script.</p></article>
+        <article class="item"><h4>&lt;slot&gt;</h4><p>Placeholder used in Web Components.</p></article>
+      </div>
+      <pre><code>&lt;details&gt;
+  &lt;summary&gt;Show the answer&lt;/summary&gt;
+  &lt;p&gt;Here is the hidden information.&lt;/p&gt;
+&lt;/details&gt;
+
+&lt;dialog id="notice"&gt;
+  &lt;p&gt;This is a dialog.&lt;/p&gt;
+  &lt;button onclick="document.getElementById('notice').close()"&gt;Close&lt;/button&gt;
+&lt;/dialog&gt;
+&lt;button onclick="document.getElementById('notice').showModal()"&gt;Open dialog&lt;/button&gt;</code></pre>
+    
+      <aside class="vscode-practice-box">
+        <strong>Try this in VS Code</strong>
+        <p>Add a <code>&lt;details&gt;</code> element with a <code>&lt;summary&gt;</code>, then write the hidden information inside it.</p>
+      </aside>
+</section>
+
+    <section id="metadata">
+      <h2>12. The head: metadata and resources</h2>
+      <p>These elements usually belong inside <code>&lt;head&gt;</code> and help browsers, search engines, and devices understand the document.</p>
+      <div class="grid">
+        <article class="item"><h4>&lt;title&gt;</h4><p>Document title shown in browser tabs and often search results.</p></article>
+        <article class="item"><h4>&lt;meta&gt;</h4><p>Metadata such as character encoding, viewport, description, and theme color.</p></article>
+        <article class="item"><h4>&lt;link&gt;</h4><p>Connects external resources such as stylesheets, icons, and alternate versions.</p></article>
+        <article class="item"><h4>&lt;style&gt;</h4><p>Contains CSS rules.</p></article>
+        <article class="item"><h4>&lt;script&gt;</h4><p>Loads or contains JavaScript.</p></article>
+        <article class="item"><h4>&lt;base&gt;</h4><p>Sets the base URL and default link target for relative URLs.</p></article>
+        <article class="item"><h4>&lt;noscript&gt;</h4><p>Fallback content when scripting is unavailable.</p></article>
+      </div>
+      <pre><code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="description" content="A page about HTML"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Learning HTML&lt;/title&gt;
+  &lt;link rel="icon" href="favicon.png"&gt;
+  &lt;link rel="stylesheet" href="styles.css"&gt;
+  &lt;script src="app.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+    
+      <aside class="vscode-practice-box">
+        <strong>Try this in VS Code</strong>
+        <p>Change the browser-tab title and add a short description using a <code>&lt;meta name="description"&gt;</code> element.</p>
+      </aside>
+</section>
+
+    <section id="attributes">
+      <h2>13. HTML attributes</h2>
+      <p>Attributes add information or settings to an element. They are written in the opening tag, usually as <code>name="value"</code>.</p>
+      <h3>Common global attributes</h3>
+      <div class="grid">
+        <article class="item"><h4>id</h4><p>Unique identifier within the document.</p></article>
+        <article class="item"><h4>class</h4><p>One or more reusable class names, often targeted by CSS or JavaScript.</p></article>
+        <article class="item"><h4>style</h4><p>Inline CSS declarations. Prefer external stylesheets for larger projects.</p></article>
+        <article class="item"><h4>title</h4><p>Advisory information, often shown as a tooltip.</p></article>
+        <article class="item"><h4>lang</h4><p>Language of the element's content.</p></article>
+        <article class="item"><h4>dir</h4><p>Text direction: <code>ltr</code>, <code>rtl</code>, or <code>auto</code>.</p></article>
+        <article class="item"><h4>hidden</h4><p>Indicates that an element is not currently relevant for display.</p></article>
+        <article class="item"><h4>tabindex</h4><p>Controls keyboard focus order. Use carefully.</p></article>
+        <article class="item"><h4>contenteditable</h4><p>Allows the user to edit an element's content.</p></article>
+        <article class="item"><h4>draggable</h4><p>Specifies whether an element can be dragged.</p></article>
+        <article class="item"><h4>spellcheck</h4><p>Hints whether spelling and grammar should be checked.</p></article>
+        <article class="item"><h4>translate</h4><p>Hints whether content should be translated.</p></article>
+        <article class="item"><h4>data-*</h4><p>Stores custom data, e.g. <code>data-user-id="42"</code>.</p></article>
+        <article class="item"><h4>role</h4><p>ARIA role that can clarify an element's accessibility semantics when needed.</p></article>
+        <article class="item"><h4>aria-*</h4><p>Accessibility attributes. Prefer native HTML semantics first.</p></article>
+      </div>
+      <h3>Other important attribute groups</h3>
+      <table>
+        <thead><tr><th>Where</th><th>Examples</th><th>What they do</th></tr></thead>
+        <tbody>
+          <tr><td>Links</td><td><code>href</code>, <code>target</code>, <code>rel</code>, <code>download</code>, <code>hreflang</code></td><td>Destination, browsing context, relationship, download behavior, language.</td></tr>
+          <tr><td>Images</td><td><code>src</code>, <code>alt</code>, <code>width</code>, <code>height</code>, <code>srcset</code>, <code>sizes</code>, <code>loading</code>, <code>decoding</code></td><td>Image source, alternative text, dimensions, responsive sources, loading behavior.</td></tr>
+          <tr><td>Forms</td><td><code>name</code>, <code>value</code>, <code>type</code>, <code>required</code>, <code>placeholder</code>, <code>min</code>, <code>max</code>, <code>pattern</code></td><td>Control identity, submitted value, validation, and input behavior.</td></tr>
+          <tr><td>Media</td><td><code>controls</code>, <code>autoplay</code>, <code>muted</code>, <code>loop</code>, <code>poster</code>, <code>preload</code></td><td>Playback interface and playback/loading preferences.</td></tr>
+          <tr><td>Scripts</td><td><code>src</code>, <code>defer</code>, <code>async</code>, <code>type</code>, <code>integrity</code>, <code>crossorigin</code></td><td>Script source, execution timing, module type, and resource verification.</td></tr>
+          <tr><td>Tables</td><td><code>colspan</code>, <code>rowspan</code>, <code>scope</code>, <code>headers</code></td><td>Cell spans and header relationships.</td></tr>
+          <tr><td>Embedded</td><td><code>title</code>, <code>sandbox</code>, <code>allow</code>, <code>loading</code>, <code>referrerpolicy</code></td><td>Frame name, restrictions, permissions, loading, and referrer behavior.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><strong>Important:</strong> HTML attributes are not all interchangeable. An attribute is only valid on certain elements. Check the element's documentation before using one.</div>
+    
+      <aside class="vscode-practice-box">
+        <strong>Try this in VS Code</strong>
+        <p>Give an element an <code>id</code> and a <code>class</code>. Add an image with <code>src</code> and <code>alt</code> attributes.</p>
+      </aside>
+</section>
+
+    <section id="entities">
+      <h2>14. Character entities</h2>
+      <p>Some characters have special meaning in HTML. Character references let you display them as text.</p>
+      <table>
+        <thead><tr><th>Write</th><th>Displays</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>&amp;amp;</code></td><td>&amp;</td><td>Ampersand</td></tr>
+          <tr><td><code>&amp;lt;</code></td><td>&lt;</td><td>Less-than sign</td></tr>
+          <tr><td><code>&amp;gt;</code></td><td>&gt;</td><td>Greater-than sign</td></tr>
+          <tr><td><code>&amp;quot;</code></td><td>&quot;</td><td>Quotation mark</td></tr>
+          <tr><td><code>&amp;apos;</code></td><td>'</td><td>Apostrophe</td></tr>
+          <tr><td><code>&amp;nbsp;</code></td><td>&nbsp;</td><td>Non-breaking space</td></tr>
+          <tr><td><code>&amp;copy;</code></td><td>©</td><td>Copyright symbol</td></tr>
+          <tr><td><code>&amp;reg;</code></td><td>®</td><td>Registered symbol</td></tr>
+          <tr><td><code>&amp;trade;</code></td><td>™</td><td>Trademark symbol</td></tr>
+          <tr><td><code>&amp;euro;</code></td><td>€</td><td>Euro sign</td></tr>
+        </tbody>
+      </table>
+    
+      <aside class="vscode-practice-box">
+        <strong>Try this in VS Code</strong>
+        <p>Write a paragraph that visibly displays the characters <code>&lt;</code>, <code>&gt;</code>, and <code>&amp;</code> using HTML character references.</p>
+      </aside>
+</section>
+
+    <section id="apis">
+      <h2>15. HTML, CSS, JavaScript, and browser APIs</h2>
+      <p>HTML defines content and structure. CSS controls presentation. JavaScript controls behavior. Many features people call “HTML features” are actually browser APIs used by JavaScript.</p>
+      <ul>
+        <li><strong>DOM:</strong> the browser's object representation of the document.</li>
+        <li><strong>Events:</strong> interactions such as <code>click</code>, <code>input</code>, <code>submit</code>, <code>change</code>, <code>keydown</code>, and <code>load</code>.</li>
+        <li><strong>Web Storage:</strong> <code>localStorage</code> and <code>sessionStorage</code> store small amounts of browser data.</li>
+        <li><strong>Fetch:</strong> JavaScript's API for making network requests.</li>
+        <li><strong>Geolocation:</strong> can request a device's location with user permission.</li>
+        <li><strong>Canvas API:</strong> draws pixels and shapes inside a canvas element.</li>
+        <li><strong>Web Components:</strong> custom elements, shadow DOM, and templates.</li>
+        <li><strong>Drag and Drop:</strong> browser events and data transfer for dragging items.</li>
+        <li><strong>Web Workers:</strong> run JavaScript away from the main page thread.</li>
+        <li><strong>Service Workers:</strong> support features such as offline experiences and push notifications.</li>
+      </ul>
+      <pre><code>&lt;button id="helloButton"&gt;Click me&lt;/button&gt;
+&lt;p id="message"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const button = document.querySelector("#helloButton");
+  const message = document.querySelector("#message");
+
+  button.addEventListener("click", () =&gt; {
+    message.textContent = "You clicked the button!";
+  });
+&lt;/script&gt;</code></pre>
+      <p>Inline event attributes such as <code>onclick</code> exist, but using <code>addEventListener()</code> in JavaScript is generally easier to maintain.</p>
+    
+      <aside class="vscode-practice-box">
+        <strong>Try this in VS Code</strong>
+        <p>Add a button and a paragraph. Use a short JavaScript click event to change the paragraph text when the button is pressed.</p>
+      </aside>
+</section>
+
+    <section id="obsolete">
+      <h2>16. Obsolete and deprecated elements</h2>
+      <p>Older tutorials may show elements that should not be used in new websites. Use CSS or modern semantic HTML instead.</p>
+      <table>
+        <thead><tr><th>Old element</th><th>Why to avoid it / modern approach</th></tr></thead>
+        <tbody>
+          <tr><td><code>&lt;center&gt;</code></td><td>Use CSS text alignment or layout.</td></tr>
+          <tr><td><code>&lt;font&gt;</code></td><td>Use CSS font properties and color.</td></tr>
+          <tr><td><code>&lt;big&gt;</code></td><td>Use CSS font size.</td></tr>
+          <tr><td><code>&lt;marquee&gt;</code></td><td>Use accessible CSS animation only when motion is appropriate.</td></tr>
+          <tr><td><code>&lt;frame&gt;</code>, <code>&lt;frameset&gt;</code>, <code>&lt;noframes&gt;</code></td><td>Obsolete frames-based page layout; use normal documents and iframes only when embedding is needed.</td></tr>
+          <tr><td><code>&lt;acronym&gt;</code></td><td>Use <code>&lt;abbr&gt;</code>.</td></tr>
+          <tr><td><code>&lt;strike&gt;</code></td><td>Use <code>&lt;s&gt;</code> or <code>&lt;del&gt;</code>, depending on meaning.</td></tr>
+          <tr><td><code>&lt;tt&gt;</code></td><td>Use <code>&lt;code&gt;</code>, <code>&lt;kbd&gt;</code>, or CSS.</td></tr>
+          <tr><td><code>&lt;applet&gt;</code>, <code>&lt;isindex&gt;</code></td><td>Obsolete; use modern web technologies and form controls.</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">This guide focuses on modern HTML. The complete platform includes additional specialized, experimental, and browser-specific features; not every feature is supported identically in every browser.</p>
+    
+      <aside class="vscode-practice-box">
+        <strong>Try this in VS Code</strong>
+        <p>Find an old element such as <code>&lt;font&gt;</code> or <code>&lt;center&gt;</code>. Rewrite the example using modern HTML and CSS instead.</p>
+      </aside>
+</section>
+
+    <section id="example">
+      <h2>17. A complete mini web page</h2>
+      <p>This combines the main ideas: metadata, semantic layout, headings, links, images, lists, a table, and a form.</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;My Hobby Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;My Hobby Page&lt;/h1&gt;
+    &lt;nav&gt;
+      &lt;a href="#about"&gt;About&lt;/a&gt;
+      &lt;a href="#favorites"&gt;Favorites&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section id="about"&gt;
+      &lt;h2&gt;About my hobby&lt;/h2&gt;
+      &lt;p&gt;I enjoy learning new things and building projects.&lt;/p&gt;
+      &lt;figure&gt;
+        &lt;img src="hobby.jpg" alt="A desk with a creative project"&gt;
+        &lt;figcaption&gt;A project I am working on.&lt;/figcaption&gt;
+      &lt;/figure&gt;
+    &lt;/section&gt;
+
+    &lt;section id="favorites"&gt;
+      &lt;h2&gt;My favorite tools&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Notebook&lt;/li&gt;
+        &lt;li&gt;Computer&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+
+    &lt;section&gt;
+      &lt;h2&gt;Weekly progress&lt;/h2&gt;
+      &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Day&lt;/th&gt;&lt;th&gt;Minutes&lt;/th&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Monday&lt;/td&gt;&lt;td&gt;30&lt;/td&gt;&lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/section&gt;
+
+    &lt;section&gt;
+      &lt;h2&gt;Send a message&lt;/h2&gt;
+      &lt;form&gt;
+        &lt;label for="name"&gt;Your name&lt;/label&gt;
+        &lt;input id="name" name="name" required&gt;
+        &lt;button type="submit"&gt;Send&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Made while learning HTML.&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    
+      <aside class="vscode-practice-box">
+        <strong>Try this in VS Code</strong>
+        <p>Build your own small personal page that combines a title, semantic sections, a link, an image, a list, and a table.</p>
+      </aside>
+</section>
+
+    <section>
+      <h2>Keep learning</h2>
+      <p>HTML is a large standard, so no single beginner page can list every browser feature, every possible attribute value, and every API. For deeper study, see the trusted HTML references listed in Sources &amp; credits at the bottom of this page.</p>
+      <p>Best next step: use Visual Studio Code to edit your own index.html file, save it, and refresh your browser to see what happens.</p>
+    </section>
+
+
+    <section id="course" class="course-intro">
+      <div id="studentPanel" class="view-panel">
+        <h2>Learn HTML by doing</h2>
+        <p class="student-welcome">Each lesson teaches one skill. Read the explanation, study the example, and then practice in <strong>Visual Studio Code (VS Code)</strong> on your computer. This course explains what to do, but all of your HTML writing happens in VS Code—not in a practice box on this page.</p>
+        <div class="vscode-setup">
+          <h3>Before you begin: open Visual Studio Code</h3>
+          <p>Use VS Code to write and save the HTML you learn in each lesson.</p>
+          <figure class="vscode-figure">
+            <img
+              src="https://rahulnethikar.github.io/python/images/vscode_interface_tour.png"
+              alt="Annotated screenshot of Visual Studio Code. Arrows label the Activity Bar on the far left, the Side Bar with the Explorer and project files, the large Editor Area in the middle, and the Terminal panel at the bottom."
+              loading="lazy"
+            />
+            <figcaption>This picture labels the main parts of the real VS Code window. The sample code in the picture is Python, just to demonstrate the layout. You will write HTML in the same editor area.</figcaption>
+          </figure>
+          <div class="vscode-parts">
+            <h4>Only two parts matter when you start</h4>
+            <ul>
+              <li><strong>Side Bar / Explorer (left):</strong> this is where your project folder and <code>index.html</code> file appear. Click the file to open it.</li>
+              <li><strong>Editor Area (middle):</strong> this is the large space where you type your HTML code.</li>
+            </ul>
+            <p><strong>For now, ignore the Terminal at the bottom.</strong> You do not need it for these HTML lessons. The icons in the Activity Bar on the far left switch between tools; choose Explorer to see your files.</p>
+          </div>
+          <ol class="vscode-steps">
+            <li>Download Visual Studio Code from the official website (the link is listed in Sources &amp; credits at the bottom of this page) and install it.</li>
+            <li>Open VS Code and create a folder on your computer named <code>html-practice</code>.</li>
+            <li>In VS Code, choose <strong>File → Open Folder</strong> and open <code>html-practice</code>.</li>
+            <li>In the Explorer on the left, create a new file named <code>index.html</code>.</li>
+            <li>Your new <code>index.html</code> file will be empty. That is correct—leave it open in VS Code. Lesson 1 will show you what to type into it.</li>
+            <li>After you type the Lesson 1 code, press <strong>Ctrl + S</strong> to save it. Then open your <code>html-practice</code> folder in File Explorer and double-click <code>index.html</code> to see your first page in a web browser. For later lessons, save your changes in VS Code and refresh the browser to see the updates.</li>
+          </ol>
+          <p class="course-progress-note">For lessons that show a small code fragment, add it inside the <code>&lt;body&gt;</code> of your HTML document. For a full-page example, use it as the whole document.</p>
+        </div>
+        <div id="studentLesson"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer" id="sources">
+  <div class="footer-inner">
+    <h2>Sources &amp; credits</h2>
+    <p class="footer-intro">External references and image attribution used in this learning guide.</p>
+    <ul class="source-list">
+      <li>
+        <strong>Visual Studio Code interface image:</strong>
+        <a href="https://rahulnethikar.github.io/python/" target="_blank" rel="noopener">Rahul Nethikar — Visual Studio Code interface tour</a>
+      </li>
+      <li>
+        <strong>Visual Studio Code download:</strong>
+        <a href="https://code.visualstudio.com/download" target="_blank" rel="noopener">Official Visual Studio Code download page</a>
+      </li>
+      <li>
+        <strong>HTML learning reference:</strong>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN — HTML guide</a>
+      </li>
+      <li>
+        <strong>HTML standard:</strong>
+        <a href="https://html.spec.whatwg.org/" target="_blank" rel="noopener">WHATWG — HTML Living Standard</a>
+      </li>
+    </ul>
+    <div class="footer-bottom">
+      <span>HTML Academy · A self-paced guide for learning modern HTML in Visual Studio Code</span>
+      <span>© 2026 HTML Academy</span>
+    </div>
+  </div>
+</footer>
+
+
+
+<script>
+const courseLessons = [{"title":"Build the HTML skeleton","time":"10–15 minutes","intro":"Every HTML page starts with a basic structure. Think of HTML as the skeleton of a webpage: it places the parts in the right order so the browser knows what the page contains. You will create the complete document, not just a small snippet.","concepts":["<!DOCTYPE html> tells the browser to use modern HTML.","<html> wraps the entire page. The lang attribute identifies the page language.","<head> contains information about the page. The title appears in the browser tab.","<body> contains the content people see on the page."],"code":"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My First Web Page</title>\n</head>\n<body>\n  <h1>Hello, world!</h1>\n  <p>I made my first HTML page.</p>\n</body>\n</html>"},{"title":"Add headings and paragraphs","time":"10 minutes","intro":"Headings organize a page into sections. Use <h1> for the main page heading, then <h2> for major sections. Paragraphs use <p>. Heading levels create an outline; do not choose a heading just because its default text looks bigger or smaller.","concepts":["<h1> is normally the main heading for the page.","<h2> introduces a major section. Lower levels such as <h3> can introduce subsections.","<p> marks a paragraph of text.","Most elements need both an opening tag and a closing tag."],"code":"<h1>About Me</h1>\n<p>My name is Alex. I am learning HTML.</p>\n\n<h2>My Hobbies</h2>\n<p>I like games, music, and drawing.</p>\n\n<h2>My Goal</h2>\n<p>I want to build my own website.</p>"},{"title":"Create links and add images","time":"10–15 minutes","intro":"Links connect your page to another page or location. The <a> element creates a link, and its href attribute stores the destination. The <img> element displays an image. Its src attribute tells the browser where the image file is, while alt describes the image for people who cannot see it.","concepts":["The anchor element creates clickable text, and its href attribute stores the destination.","Use <img src=\"file-name.jpg\" alt=\"description\"> to display an image.","<img> is a void element, so it does not have a closing </img> tag.","Useful alt text explains the image; decorative images can use alt=\"\"."],"code":"<p>Visit <a href=\"https://example.com\">Example</a>.</p>\n<img src=\"photo.jpg\" alt=\"A red bicycle leaning against a wall\">"},{"title":"Organize information into lists","time":"10 minutes","intro":"Lists group related items. An unordered list uses bullet points and is created with <ul>. An ordered list uses numbers and is created with <ol>. Each item inside either list uses <li>.","concepts":["<ul> is for a group where the order does not matter.","<ol> is for steps or items where sequence matters.","<li> marks each individual list item.","Put each <li> inside its parent <ul> or <ol>."],"code":"<h2>Favorite Games</h2>\n<ul>\n  <li>Game One</li>\n  <li>Game Two</li>\n  <li>Game Three</li>\n</ul>\n\n<h2>How to Make a Page</h2>\n<ol>\n  <li>Write HTML.</li>\n  <li>Save the file.</li>\n  <li>Open it in a browser.</li>\n</ol>"},{"title":"Give the page meaningful sections","time":"15 minutes","intro":"Semantic HTML uses elements whose names describe their purpose. A page can have a header, navigation, main content, sections, and a footer. These elements make the structure easier for browsers, search engines, and assistive technology to understand.","concepts":["<header> contains introductory content for a page or section.","<nav> contains important navigation links.","<main> contains the page’s main content.","<section> groups related content, usually with a heading.","<footer> contains footer information."],"code":"<header>\n  <h1>Alex's Website</h1>\n</header>\n<nav>\n  <a href=\"#about\">About</a>\n</nav>\n<main>\n  <section id=\"about\">\n    <h2>About Me</h2>\n    <p>I am learning to build websites.</p>\n  </section>\n</main>\n<footer>\n  <p>Created by Alex.</p>\n</footer>"},{"title":"Build a table and a form","time":"15–20 minutes","intro":"Tables display data arranged in rows and columns. Forms let visitors enter information. A table uses table, tr, th, and td. A form can use label, input, and button. Connect a label to its input with matching for and id values.","concepts":["<table> wraps the table. <tr> creates a row.","<th> is a heading cell; <td> is a data cell.","<form> wraps related controls that collect information.","A label’s for value should match the input’s id.","type=\"email\" asks the browser to validate an email-shaped value."],"code":"<table>\n  <tr><th>Day</th><th>Topic</th></tr>\n  <tr><td>Monday</td><td>HTML</td></tr>\n</table>\n\n<form>\n  <label for=\"email\">Email address</label>\n  <input id=\"email\" name=\"email\" type=\"email\" required>\n  <button type=\"submit\">Send</button>\n</form>"},{"title":"Find and fix HTML mistakes","time":"10–15 minutes","intro":"HTML mistakes often come from missing closing tags, misspelled element names, or missing quotation marks around attribute values. Debugging means carefully comparing what you wrote with the structure you intended.","concepts":["Most non-void elements need an opening and closing tag.","Closing tags begin with a slash, such as </p>.","Attribute values should have matching quotation marks.","Indenting nested elements makes the structure easier to inspect."],"code":"<h1>My Page</h1>\n<h2>A New Skill</h2>\n<p>I am learning HTML.</p>\n<a href=\"https://example.com\">Example</a>"},{"title":"Build your own complete webpage","time":"20–30 minutes","intro":"You have learned the basic building blocks. Now combine them to make a small webpage from scratch. Plan the page first, then use a clear document skeleton and put the right content in the right sections.","concepts":["Start with the doctype, html, head, title, and body.","Use semantic layout elements to organize the page.","Add headings, paragraphs, a list, and a link.","Check that every element is nested and closed correctly."],"code":"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My Website</title>\n</head>\n<body>\n  <header>\n    <h1>My Website</h1>\n  </header>\n  <main>\n    <section>\n      <h2>About Me</h2>\n      <p>I am learning HTML.</p>\n      <ul>\n        <li>Practice</li>\n        <li>Build</li>\n      </ul>\n      <a href=\"https://example.com\">My favorite website</a>\n    </section>\n  </main>\n  <footer>\n    <p>Made by me.</p>\n  </footer>\n</body>\n</html>"}];
+const lessonPracticeTasks = [
+  "Create index.html in VS Code and write the complete HTML document skeleton. Include the doctype, html, head, and body elements. Save the file and open it in your browser.",
+  "Inside the body of index.html, add a main heading, section headings, and at least two paragraphs. Change the sample text to information about yourself.",
+  "Inside the body, add a link to a website you like and an image from your project folder. Give the image useful alt text.",
+  "Inside the body, create one unordered list and one ordered list. Add at least three list items to each list.",
+  "Organize your page using header, nav, main, section, and footer elements. Add a heading to your section and make the navigation link jump to it.",
+  "Add a small table with a heading row and a data row. Then add a form with a label connected to an input and a submit button.",
+  "Practice debugging in VS Code: temporarily remove a closing tag or a quotation mark, save the file, and look at the browser result. Then fix the mistake and save again.",
+  "Build a complete personal webpage in index.html. Combine a page skeleton, headings, paragraphs, a link, a list, semantic sections, and a footer. Customize the text so it is your own website."
+];
+let currentLesson = 0;
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[character]);
+}
+
+// Render all lessons in one continuous page. Students move through the course by scrolling.
+function renderStudentLesson() {
+  const container = document.getElementById('studentLesson');
+  container.innerHTML = courseLessons.map((lesson, index) => `
+    <article class="student-lesson-card" id="course-lesson-${index + 1}" data-lesson-index="${index}">
+      <div class="lesson-meta">LESSON ${index + 1} OF ${courseLessons.length} · LEARN · ${escapeHTML(lesson.time)}</div>
+      <h3>${escapeHTML(lesson.title)}</h3>
+      <div class="lesson-learn"><h4>What you are learning</h4><p>${escapeHTML(lesson.intro)}</p></div>
+      <h4>Remember these parts</h4>
+      <ul>${lesson.concepts.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>
+      <h4>Study this example</h4>
+      <p>Read through the whole example. Notice how each tag opens and closes and where the content belongs.</p>
+      <pre class="learning-code"><code>${escapeHTML(lesson.code)}</code></pre>
+      <div class="practice-in-vscode">
+        <h4>Now practice in Visual Studio Code</h4>
+        <p>${escapeHTML(lessonPracticeTasks[index])}</p>
+        <p><strong>Remember:</strong> Write your code in <code>index.html</code> in VS Code, save with <strong>Ctrl + S</strong>, and refresh the browser to see your changes. The course itself does not have a typing box or code checker.</p>
+      </div>
+    </article>
+  `).join('') + `
+    <div class="student-lesson-card course-finished" id="course-finished">
+      <div class="lesson-meta">END OF THE 8-LESSON COURSE</div>
+      <h3>You built your HTML skills!</h3>
+      <p>You have reached the end of the lessons. Keep practicing in Visual Studio Code by adding to your <code>index.html</code> file and creating new pages of your own.</p>
+      <p><strong>Keep going:</strong> You can revisit the HTML reference sections above whenever you need another example. Save your work and refresh your browser to see each change.</p>
+    </div>`;
+
+}
+
+// Update the current lesson and mark earlier lessons complete as the student scrolls past them.
+function updateCourseLessonFromScroll(markerLine) {
+  const cards = Array.from(document.querySelectorAll('.student-lesson-card[data-lesson-index]'));
+  if (!cards.length) return;
+
+  let activeLesson = 0;
+  cards.forEach((card, index) => {
+    const top = card.getBoundingClientRect().top + window.scrollY;
+    const bottom = top + card.offsetHeight;
+
+    if (top <= markerLine) activeLesson = index;
+  });
+
+  currentLesson = activeLesson;
+}
+
+renderStudentLesson();
+
+// Keep the sidebar synchronized with the part of the guide currently on screen.
+const guideNavLinks = Array.from(document.querySelectorAll('.navlinks a[href^="#"]'));
+const guideSections = guideNavLinks
+  .map(link => document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1))))
+  .filter(Boolean);
+let currentGuideNavIndex = 0;
+
+function updateSidebarLocation(index) {
+  if (!guideNavLinks.length || !guideSections.length) return;
+  currentGuideNavIndex = Math.max(0, Math.min(index, guideNavLinks.length - 1));
+
+  guideNavLinks.forEach((link, linkIndex) => {
+    if (linkIndex === currentGuideNavIndex) {
+      link.setAttribute('aria-current', 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+
+  const currentLink = guideNavLinks[currentGuideNavIndex];
+  const sectionId = currentLink.getAttribute('href').slice(1);
+  const title = document.getElementById('navLocationTitle');
+  const count = document.getElementById('navLocationCount');
+  const fill = document.getElementById('navLocationProgressFill');
+
+  if (sectionId === 'course' && courseLessons.length) {
+    title.textContent = `Lesson ${currentLesson + 1}: ${courseLessons[currentLesson].title}`;
+    count.textContent = `Course lesson ${currentLesson + 1} of ${courseLessons.length}`;
+    fill.style.width = `${((currentLesson + 1) / courseLessons.length) * 100}%`;
+  } else {
+    title.textContent = currentLink.textContent.trim();
+    count.textContent = `Guide section ${currentGuideNavIndex + 1} of ${guideNavLinks.length}`;
+    fill.style.width = `${((currentGuideNavIndex + 1) / guideNavLinks.length) * 100}%`;
+  }
+}
+
+function updateSidebarFromScroll() {
+  if (!guideSections.length) return;
+  const markerLine = window.scrollY + Math.min(window.innerHeight * 0.34, 260);
+  let activeIndex = 0;
+
+  guideSections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top + window.scrollY <= markerLine) {
+      activeIndex = index;
+    }
+  });
+
+  const activeSectionId = guideNavLinks[activeIndex]?.getAttribute('href').slice(1);
+  if (activeSectionId === 'course') updateCourseLessonFromScroll(markerLine);
+  updateSidebarLocation(activeIndex);
+}
+
+window.addEventListener('scroll', updateSidebarFromScroll, { passive: true });
+window.addEventListener('resize', updateSidebarFromScroll);
+
+// Clicking a sidebar item updates the marker immediately; scrolling confirms the section.
+guideNavLinks.forEach((link, index) => {
+  link.addEventListener('click', () => updateSidebarLocation(index));
+});
+updateSidebarFromScroll();
+</script>
+</body>
+</html>
